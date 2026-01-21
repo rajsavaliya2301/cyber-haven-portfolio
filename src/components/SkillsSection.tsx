@@ -1,10 +1,11 @@
+import { motion } from "framer-motion";
 import { Shield, Code, Cloud, Network, Terminal as TerminalIcon, Lock } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Security Testing",
     icon: Shield,
-    skills: ["Penetration Testing", "AppSec", "OWASP Top 10", "SQLi", "XSS", "CSRF", "Recon & Scanning"],
+    skills: ["Penetration Testing", "AppSec", "OWASP Top 10", "SQLi", "XSS", "CSRF", "Recon"],
   },
   {
     title: "Security Tools",
@@ -14,61 +15,103 @@ const skillCategories = [
   {
     title: "Programming",
     icon: Code,
-    skills: ["Python", "C++", "Java", "Bash Scripting", "Secure Coding"],
+    skills: ["Python", "C++", "Java", "Bash", "Secure Coding"],
   },
   {
-    title: "Cloud & Infrastructure",
+    title: "Cloud Security",
     icon: Cloud,
-    skills: ["Google Cloud Security", "IAM", "Security Command Center", "Firewall Rules"],
+    skills: ["Google Cloud", "IAM", "Security Command Center", "Firewall Rules"],
   },
   {
     title: "Networking",
     icon: Network,
-    skills: ["TCP/IP", "Network Protocols", "Packet Analysis", "Port Scanning"],
+    skills: ["TCP/IP", "Protocols", "Packet Analysis", "Port Scanning"],
   },
   {
-    title: "Operating Systems",
+    title: "Systems",
     icon: Lock,
-    skills: ["Linux Administration", "Windows Security", "Kali Linux"],
+    skills: ["Linux", "Windows Security", "Kali Linux"],
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    transition: { duration: 0.5 } 
+  }
+};
+
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-20 md:py-32 relative bg-secondary/20">
+    <section id="skills" className="py-24 md:py-36 relative bg-gradient-to-b from-secondary/10 to-transparent">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="section-heading text-foreground mb-4 fade-in-up">
+        <motion.div 
+          className="max-w-6xl mx-auto"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={containerVariants}
+        >
+          <motion.h2 
+            variants={cardVariants}
+            className="section-heading text-foreground mb-4"
+          >
             Skills & Expertise
-          </h2>
-          <p className="text-muted-foreground mb-12 max-w-2xl fade-in-up" style={{ animationDelay: '0.1s' }}>
+          </motion.h2>
+          <motion.p 
+            variants={cardVariants}
+            className="text-muted-foreground mb-16 max-w-2xl"
+          >
             A comprehensive toolkit for identifying vulnerabilities and strengthening security postures.
-          </p>
+          </motion.p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div 
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+            variants={containerVariants}
+          >
             {skillCategories.map((category, index) => (
-              <div
+              <motion.div
                 key={category.title}
-                className="cyber-card p-6 rounded-xl border border-border fade-in-up group"
-                style={{ animationDelay: `${0.2 + index * 0.1}s` }}
+                className="cyber-card p-6 rounded-2xl border border-border/50 group"
+                variants={cardVariants}
+                whileHover={{ y: -8 }}
+                transition={{ duration: 0.3 }}
               >
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                    <category.icon className="w-5 h-5 text-primary" />
+                  <div className="icon-glow-container">
+                    <category.icon className="w-5 h-5 text-primary group-hover:text-accent transition-colors duration-300" />
                   </div>
                   <h3 className="font-mono font-bold text-foreground">{category.title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span key={skill} className="skill-badge">
+                  {category.skills.map((skill, i) => (
+                    <motion.span 
+                      key={skill} 
+                      className="skill-badge"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: i * 0.05 }}
+                      viewport={{ once: true }}
+                    >
                       {skill}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

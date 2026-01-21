@@ -1,4 +1,5 @@
-import { Award, ExternalLink, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { Award, ExternalLink, CheckCircle, BadgeCheck } from "lucide-react";
 
 const certifications = [
   {
@@ -7,75 +8,121 @@ const certifications = [
     badge: true,
     verifyUrl: "https://aspen.eccouncil.org/VerifyBadge?type=training&a=WsyA6Ocx7jiJetkk42d+3g==",
     icon: "🎯",
+    color: "primary",
   },
   {
     title: "Google Cloud Cybersecurity Career Launchpad",
     issuer: "Google Cloud",
     badge: false,
     icon: "☁️",
+    color: "accent",
   },
   {
     title: "Cisco Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     badge: false,
     icon: "🔒",
+    color: "primary",
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 }
+  }
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30, rotateX: -10 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    rotateX: 0,
+    transition: { duration: 0.5 } 
+  }
+};
+
 const CertificationsSection = () => {
   return (
-    <section id="certifications" className="py-20 md:py-32 relative">
+    <section id="certifications" className="py-24 md:py-36 relative">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="section-heading text-foreground mb-4 fade-in-up">
+        <motion.div 
+          className="max-w-6xl mx-auto"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={containerVariants}
+        >
+          <motion.h2 
+            variants={cardVariants}
+            className="section-heading text-foreground mb-4"
+          >
             Certifications
-          </h2>
-          <p className="text-muted-foreground mb-12 max-w-2xl fade-in-up" style={{ animationDelay: '0.1s' }}>
+          </motion.h2>
+          <motion.p 
+            variants={cardVariants}
+            className="text-muted-foreground mb-16 max-w-2xl"
+          >
             Professional certifications and training programs completed.
-          </p>
+          </motion.p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div 
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+            variants={containerVariants}
+          >
             {certifications.map((cert, index) => (
-              <div
+              <motion.div
                 key={cert.title}
-                className="cyber-card rounded-xl border border-border p-6 fade-in-up group"
-                style={{ animationDelay: `${0.2 + index * 0.1}s` }}
+                className="glass-card rounded-2xl border border-border/50 p-6 group"
+                variants={cardVariants}
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ duration: 0.3 }}
               >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="text-3xl">{cert.icon}</div>
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Award className="w-5 h-5 text-primary" />
+                <div className="flex items-start justify-between mb-5">
+                  <motion.div 
+                    className="text-4xl"
+                    whileHover={{ scale: 1.2, rotate: 10 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {cert.icon}
+                  </motion.div>
+                  <div className={`p-2 rounded-xl ${cert.color === 'accent' ? 'bg-accent/10' : 'bg-primary/10'}`}>
+                    <Award className={`w-5 h-5 ${cert.color === 'accent' ? 'text-accent' : 'text-primary'}`} />
                   </div>
                 </div>
 
-                <h3 className="font-mono font-bold text-foreground mb-2 leading-tight">
+                <h3 className="font-mono font-bold text-foreground mb-2 leading-tight text-sm">
                   {cert.title}
                 </h3>
                 
-                <p className="text-sm text-muted-foreground mb-4">
-                  Issued by <span className="text-primary">{cert.issuer}</span>
+                <p className="text-sm text-muted-foreground mb-5">
+                  Issued by <span className={cert.color === 'accent' ? 'text-accent' : 'text-primary'}>{cert.issuer}</span>
                 </p>
 
-                <div className="flex items-center gap-2 text-sm text-primary">
+                <div className="flex items-center gap-2 text-sm text-primary mb-4">
                   <CheckCircle className="w-4 h-4" />
-                  <span>Completed</span>
+                  <span className="font-mono">Completed</span>
                 </div>
 
                 {cert.badge && cert.verifyUrl && (
-                  <a
+                  <motion.a
                     href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 btn-cyber-outline px-4 py-2 rounded-lg text-xs"
+                    className="inline-flex items-center gap-2 btn-cyber-outline px-4 py-2.5 rounded-xl text-xs w-full justify-center"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
-                    <ExternalLink className="w-3 h-3" />
+                    <BadgeCheck className="w-4 h-4" />
                     Verify Badge
-                  </a>
+                  </motion.a>
                 )}
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
