@@ -34,8 +34,11 @@ describe("canUse3D", () => {
     expect(canUse3D()).toBe(false);
   });
 
-  it("canUse3D true on wide screen with WebGL", () => {
-    env(1280, {});
+  it("canUse3D true on wide screen with WebGL, and frees the probe context", () => {
+    const loseContext = vi.fn();
+    env(1280, { getExtension: (name: string) => (name === "WEBGL_lose_context" ? { loseContext } : null) });
     expect(canUse3D()).toBe(true);
+    expect(HTMLCanvasElement.prototype.getContext).toHaveBeenCalledWith("webgl2", { failIfMajorPerformanceCaveat: true });
+    expect(loseContext).toHaveBeenCalled();
   });
 });

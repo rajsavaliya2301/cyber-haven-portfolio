@@ -25,7 +25,7 @@ describe("HeroSection", () => {
 
   it("lazy-mounts the 3D scene when WebGL is available", async () => {
     Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1280 });
-    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({})) as unknown as typeof realGetContext;
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({ getExtension: () => null })) as unknown as typeof realGetContext;
     render(<HeroSection />);
     expect(screen.queryByTestId("hero-scene")).toBeNull();
     expect(await screen.findByTestId("hero-scene")).toBeInTheDocument();

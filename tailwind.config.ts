@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
+import { PIN_QUERY } from "./src/lib/motion";
 
 export default {
   darkMode: ["class"],
@@ -19,6 +20,9 @@ export default {
       },
     },
     extend: {
+      screens: {
+        pin: { raw: PIN_QUERY },
+      },
       fontFamily: {
         sans: ["Space Grotesk", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],

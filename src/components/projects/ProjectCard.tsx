@@ -18,6 +18,8 @@ export const ProjectCard = ({
 }) => {
   const ref = useSpotlight<HTMLElement>();
   const featured = variant === "featured";
+  // a project without a repo link has only its highlights to show for itself
+  const showHighlights = featured || !project.repoUrl;
 
   // written straight to style so a pointer move never re-renders
   const tilt = (e: React.PointerEvent<HTMLElement>) => {
@@ -40,11 +42,11 @@ export const ProjectCard = ({
       onFocus={onFocus}
       className={`hud-frame spotlight flex flex-col border border-border bg-card/60 transition-transform duration-200 ease-out motion-reduce:transition-none ${
         featured
-          ? "p-6 md:p-10 lg:motion-safe:min-h-[min(60vh,560px)] lg:motion-safe:w-[min(80vw,900px)] lg:motion-safe:shrink-0"
+          ? "p-6 md:p-10 pin:min-h-[min(60vh,560px)] pin:w-[min(80vw,900px)] pin:shrink-0"
           : "p-6"
       }`}
     >
-      {counter && <p className="font-mono text-xs tracking-[0.2em] text-primary">{counter}</p>}
+      {counter && <p aria-hidden="true" className="font-mono text-xs tracking-[0.2em] text-primary">{counter}</p>}
 
       <div className={featured ? "mt-6 grid flex-1 gap-8 md:grid-cols-2" : "flex flex-1 flex-col"}>
         <div>
@@ -58,7 +60,7 @@ export const ProjectCard = ({
         </div>
 
         <div className={featured ? "" : "mt-auto pt-5"}>
-          {featured && (
+          {showHighlights && (
             <ul className="space-y-3 text-sm text-foreground/90">
               {project.highlights.map((h) => (
                 <li key={h} className="flex gap-3">
@@ -70,7 +72,7 @@ export const ProjectCard = ({
               ))}
             </ul>
           )}
-          <ul aria-label="Tech stack" className={`flex flex-wrap gap-2 ${featured ? "mt-6" : ""}`}>
+          <ul aria-label="Tech stack" className={`flex flex-wrap gap-2 ${showHighlights ? "mt-6" : ""}`}>
             {project.tags.map((tag) => (
               <li key={tag} className="border border-border px-2 py-1 font-mono text-[11px] text-muted-foreground">
                 {tag}

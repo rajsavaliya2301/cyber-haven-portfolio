@@ -13,7 +13,7 @@ describe("SmoothScroll clicks", () => {
     render(
       <SmoothScroll>
         <a href="#x">go</a>
-        <div id="x" />
+        <section id="x" />
       </SmoothScroll>,
     );
     return screen.getByText("go");
@@ -23,6 +23,14 @@ describe("SmoothScroll clicks", () => {
     const a = setup();
     expect(fireEvent.click(a)).toBe(false);
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+
+  it("moves focus to the link target", () => {
+    const a = setup();
+    fireEvent.click(a);
+    const target = document.getElementById("x")!;
+    expect(document.activeElement).toBe(target);
+    expect(target).toHaveAttribute("tabindex", "-1");
   });
 
   it("leaves modified clicks alone", () => {

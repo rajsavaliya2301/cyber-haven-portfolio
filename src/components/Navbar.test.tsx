@@ -26,6 +26,7 @@ describe("Navbar", () => {
     const { container, unmount } = render(<Navbar />);
     act(() => onUpdate({ progress: 0.5 }));
     expect((container.querySelector('[aria-hidden="true"]') as HTMLElement).style.transform).toBe("scaleX(0.5)");
+    kill.mockClear(); // the first test's render also created a trigger
     unmount();
     expect(kill).toHaveBeenCalled();
   });

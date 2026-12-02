@@ -60,6 +60,11 @@
     scroll-margin-top: 80px;
   }
 
+  /* sections take programmatic focus after an in-page link jump; no ring on the whole section */
+  section[id]:focus {
+    outline: none;
+  }
+
   ::selection {
     background: hsl(var(--primary) / 0.3);
     color: hsl(var(--foreground));

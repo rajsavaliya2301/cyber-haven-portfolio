@@ -4,11 +4,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { PIN_QUERY } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// keep in sync with the `lg:motion-safe:` classes that lay the track out horizontally
-const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -75,11 +73,11 @@ const ProjectsSection = () => {
 
       <div
         ref={pinned}
-        className="lg:motion-safe:flex lg:motion-safe:h-screen lg:motion-safe:items-center lg:motion-safe:overflow-x-clip lg:motion-safe:pt-20"
+        className="pin:flex pin:h-screen pin:items-center pin:overflow-x-clip pin:pt-20"
       >
         <div
           ref={track}
-          className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 md:px-6 lg:motion-safe:mx-0 lg:motion-safe:w-max lg:motion-safe:max-w-none lg:motion-safe:flex-row lg:motion-safe:px-[max(1.5rem,calc((100vw_-_72rem)/2))]"
+          className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 md:px-6 pin:mx-0 pin:w-max pin:max-w-none pin:flex-row pin:px-[max(1.5rem,calc((100vw_-_72rem)/2))]"
         >
           {featuredProjects.map((p, i) => (
             <ProjectCard

@@ -17,6 +17,13 @@ describe("ProjectsSection", () => {
     for (const p of projects) expect(screen.getByText(p.title)).toBeInTheDocument();
   });
 
+  it("shows highlights for a project without a repo link", () => {
+    render(<ProjectsSection />);
+    const hackSpeak = projects.find((p) => p.title === "HackSpeak")!;
+    expect(hackSpeak.repoUrl).toBeUndefined();
+    expect(screen.getByText(hackSpeak.highlights[0])).toBeInTheDocument();
+  });
+
   it("repo links are real and open safely", () => {
     render(<ProjectsSection />);
     const links = screen.getAllByRole("link", { name: /github/i });
