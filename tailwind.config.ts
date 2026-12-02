@@ -61,20 +61,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        neon: {
-          green: "hsl(var(--neon-green))",
-          cyan: "hsl(var(--neon-cyan))",
-        },
-        cyber: {
-          blue: "hsl(var(--cyber-blue))",
-        },
-        terminal: {
-          green: "hsl(var(--terminal-green))",
-        },
-        dark: {
-          surface: "hsl(var(--dark-surface))",
-          deeper: "hsl(var(--darker-surface))",
-        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -102,14 +88,6 @@ export default {
           "0%": { transform: "scale(0.95)", opacity: "0" },
           "100%": { transform: "scale(1)", opacity: "1" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        glow: {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(142 100% 50% / 0.5)" },
-          "50%": { boxShadow: "0 0 40px hsl(142 100% 50% / 0.8)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -117,8 +95,6 @@ export default {
         "fade-in": "fade-in 0.3s ease-out",
         "fade-out": "fade-out 0.3s ease-out",
         "scale-in": "scale-in 0.2s ease-out",
-        float: "float 3s ease-in-out infinite",
-        glow: "glow 2s ease-in-out infinite",
       },
     },
   },

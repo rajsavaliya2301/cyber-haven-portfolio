@@ -1,114 +1,75 @@
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, MapPin, ArrowRight, Building } from "lucide-react";
+import { Briefcase, Calendar, MapPin, Building } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
+import { HudCard } from "@/components/HudCard";
+import { reveal } from "@/components/motion/reveal";
+
+const points = [
+  { text: "Built Python automation scripts using Pandas, NumPy, and Tkinter for data processing and security workflow automation.", highlight: "Pandas, NumPy, and Tkinter" },
+  { text: "Optimized security assessment workflows, achieving 15% performance improvement in automated scanning processes.", highlight: "15% performance improvement" },
+  { text: "Applied secure coding practices and conducted code reviews to ensure application security standards were met.", highlight: "secure coding practices" },
+];
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-24 md:py-36 relative bg-gradient-to-b from-transparent via-secondary/10 to-transparent">
+    <section id="experience" className="relative py-24 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
-        <motion.div 
-          className="max-w-4xl mx-auto"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="section-heading text-foreground mb-16"
-          >
-            Experience
-          </motion.h2>
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading index="04" label="Experience" title="Experience" />
 
-          {/* Experience card */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            {/* Gradient glow */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-2xl opacity-20 blur-xl" />
-            
-            <div className="relative cyber-card rounded-2xl border border-border/50 p-8 md:p-10">
-              <div className="flex flex-col md:flex-row gap-8">
-                {/* Left side - Company info */}
+          <motion.div {...reveal()} className="max-w-4xl">
+            <HudCard className="p-6 md:p-10">
+              <div className="flex flex-col gap-8 md:flex-row">
                 <div className="md:w-1/3">
-                  <motion.div 
-                    className="icon-glow-container inline-flex mb-4"
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                  >
-                    <Briefcase className="w-8 h-8 text-primary" />
-                  </motion.div>
-                  
-                  <h3 className="font-mono text-xl font-bold text-foreground mb-2">
-                    Cybersecurity Intern
-                  </h3>
-                  
-                  <div className="flex items-center gap-2 text-primary font-semibold mb-4">
-                    <Building className="w-4 h-4" />
+                  <Briefcase aria-hidden="true" className="mb-4 h-6 w-6 text-primary" />
+
+                  <h3 className="mb-2 font-mono text-xl font-bold text-foreground">Cybersecurity Intern</h3>
+
+                  <div className="mb-4 flex items-center gap-2 font-semibold text-primary">
+                    <Building aria-hidden="true" className="h-4 w-4" />
                     <span>CODTECH IT Solutions</span>
                   </div>
-                  
-                  <div className="space-y-2 text-sm text-muted-foreground">
+
+                  <div className="space-y-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-accent" />
+                      <Calendar aria-hidden="true" className="h-4 w-4" />
                       <span>May 2025 – June 2025</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-accent" />
+                      <MapPin aria-hidden="true" className="h-4 w-4" />
                       <span>Remote</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Right side - Details */}
-                <div className="md:w-2/3 md:border-l md:border-border/50 md:pl-8">
-                  <div className="space-y-4">
-                    {[
-                      { text: "Built Python automation scripts using Pandas, NumPy, and Tkinter for data processing and security workflow automation.", highlight: "Pandas, NumPy, and Tkinter" },
-                      { text: "Optimized security assessment workflows, achieving 15% performance improvement in automated scanning processes.", highlight: "15% performance improvement" },
-                      { text: "Applied secure coding practices and conducted code reviews to ensure application security standards were met.", highlight: "secure coding practices" },
-                    ].map((item, i) => (
-                      <motion.div 
-                        key={i}
-                        className="flex items-start gap-3 group"
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.15 }}
-                      >
-                        <ArrowRight className="w-4 h-4 text-primary mt-1.5 shrink-0 group-hover:translate-x-1 transition-transform" />
-                        <p className="text-muted-foreground leading-relaxed">
+                <div className="md:w-2/3 md:border-l md:border-border md:pl-8">
+                  <ul className="space-y-4">
+                    {points.map((item) => (
+                      <li key={item.highlight} className="flex gap-3">
+                        <span aria-hidden="true" className="font-mono text-primary">
+                          +
+                        </span>
+                        <p className="leading-relaxed text-muted-foreground">
                           {item.text.split(item.highlight)[0]}
-                          <span className="text-foreground font-medium">{item.highlight}</span>
+                          <span className="font-medium text-foreground">{item.highlight}</span>
                           {item.text.split(item.highlight)[1]}
                         </p>
-                      </motion.div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-border/50">
-                    {["Python", "Pandas", "NumPy", "Tkinter", "Security Automation"].map((tech, i) => (
-                      <motion.span 
-                        key={tech} 
-                        className="skill-badge"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.05 }}
-                      >
+                  <ul aria-label="Tech stack" className="mt-8 flex flex-wrap gap-2 border-t border-border pt-6">
+                    {["Python", "Pandas", "NumPy", "Tkinter", "Security Automation"].map((tech) => (
+                      <li key={tech} className="border border-border px-2 py-1 font-mono text-[11px] text-muted-foreground">
                         {tech}
-                      </motion.span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
-            </div>
+            </HudCard>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
