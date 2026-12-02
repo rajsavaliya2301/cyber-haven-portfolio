@@ -32,7 +32,9 @@ export const SmoothScroll = ({ children }: { children: ReactNode }) => {
     }
 
     const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
+      if (a && a.getAttribute("target") && a.getAttribute("target") !== "_self") return;
       const hash = a?.getAttribute("href");
       if (!hash || hash.length < 2 || !document.querySelector(hash)) return;
       e.preventDefault();

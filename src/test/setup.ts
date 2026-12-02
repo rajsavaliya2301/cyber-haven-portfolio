@@ -20,5 +20,5 @@ if (!("IntersectionObserver" in window)) {
     unobserve() {}
     disconnect() {}
   }
-  Object.defineProperty(window, "IntersectionObserver", { writable: true, value: IO });
+  Object.defineProperty(window, "IntersectionObserver", { writable: true, configurable: true, value: IO });
 }
