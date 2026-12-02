@@ -45,4 +45,11 @@ describe("useActiveSection", () => {
     unmount();
     expect(disconnect).toHaveBeenCalled();
   });
+
+  it("keeps the active id when an entry stops intersecting", () => {
+    const { getByTestId } = render(<Probe />);
+    act(() => cb([{ isIntersecting: true, target: observed[0] } as IntersectionObserverEntry], {} as IntersectionObserver));
+    act(() => cb([{ isIntersecting: false, target: observed[0] } as IntersectionObserverEntry], {} as IntersectionObserver));
+    expect(getByTestId("a").textContent).toBe("a");
+  });
 });

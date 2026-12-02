@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +14,8 @@ const navLinks = [
   { href: "#certifications", label: "Certs" },
   { href: "#contact", label: "Contact" },
 ];
+
+gsap.registerPlugin(ScrollTrigger);
 
 const sectionIds = navLinks.map((l) => l.href.slice(1));
 
