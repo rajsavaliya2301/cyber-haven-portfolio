@@ -1,53 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 222 47% 5%;
-    --foreground: 210 40% 98%;
+    --background: 160 20% 3%; /* #060908 */
+    --foreground: 150 10% 92%; /* #E9EDEB */
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 160 14% 6%; /* #0D1110 */
+    --card-foreground: 150 10% 92%;
 
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 160 14% 6%;
+    --popover-foreground: 150 10% 92%;
 
-    --primary: 199 89% 48%;
-    --primary-foreground: 222 47% 5%;
+    --primary: 156 100% 50%; /* #00FF99 signal green */
+    --primary-foreground: 160 20% 3%;
 
-    --secondary: 217 33% 12%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 160 10% 10%;
+    --secondary-foreground: 150 10% 92%;
 
-    --muted: 217 33% 15%;
-    --muted-foreground: 215 20% 55%;
+    --muted: 160 8% 12%;
+    --muted-foreground: 150 6% 60%; /* #939F99 */
 
-    --accent: 280 80% 60%;
-    --accent-foreground: 210 40% 98%;
+    /* legacy purple accent remapped to a cyan tone of the primary family */
+    --accent: 180 85% 50%; /* #13ECEC */
+    --accent-foreground: 160 20% 3%;
+
+    --warn: 38 100% 55%; /* #FFAB1A amber, use sparingly */
+    --warn-foreground: 160 20% 3%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 150 10% 92%;
 
-    --border: 217 33% 15%;
-    --input: 217 33% 15%;
-    --ring: 199 89% 48%;
+    --border: 160 10% 14%; /* #202725 */
+    --input: 160 10% 14%;
+    --ring: 156 100% 50%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
-    /* Custom cyber colors */
-    --neon-blue: 199 89% 48%;
-    --neon-cyan: 180 100% 50%;
-    --neon-purple: 280 80% 60%;
-    --cyber-pink: 330 85% 60%;
-    --dark-surface: 222 47% 6%;
-    --darker-surface: 222 47% 3%;
+    /* Legacy names kept for untouched sections, remapped to the new palette (removed in Task 7) */
+    --neon-blue: 156 100% 50%;
+    --neon-cyan: 180 85% 50%;
+    --neon-purple: 180 85% 50%;
+    --cyber-pink: 38 100% 55%;
+    --dark-surface: 160 16% 4%;
+    --darker-surface: 160 20% 2%;
 
-    /* Glows */
-    --glow-blue: 0 0 25px hsl(199 89% 48% / 0.5);
-    --glow-purple: 0 0 25px hsl(280 80% 60% / 0.5);
-    --glow-blue-intense: 0 0 50px hsl(199 89% 48% / 0.7);
+    /* Legacy glows, toned down */
+    --glow-blue: 0 0 12px hsl(156 100% 50% / 0.25);
+    --glow-purple: 0 0 12px hsl(180 85% 50% / 0.25);
+    --glow-blue-intense: 0 0 20px hsl(156 100% 50% / 0.35);
   }
 }
 
@@ -58,11 +60,17 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
   }
 
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* fixed-navbar offset for native (non-Lenis) anchor scrolling */
+  section[id] {
+    scroll-margin-top: 80px;
   }
 
   ::selection {
@@ -354,6 +362,107 @@
   .icon-glow-container:hover {
     background: linear-gradient(135deg, hsl(var(--primary) / 0.2), hsl(var(--accent) / 0.2));
     box-shadow: var(--glow-blue);
+  }
+}
+
+/* HUD utilities. Hover rules only for fine pointers without reduced motion; focus states mirror them. */
+@layer components {
+  /* 1px corner brackets */
+  .hud-frame {
+    --hud-len: 10px;
+    position: relative;
+  }
+
+  .hud-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: hsl(var(--primary) / 0.55);
+    background-image:
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-size:
+      var(--hud-len) 1px, 1px var(--hud-len), var(--hud-len) 1px, 1px var(--hud-len),
+      var(--hud-len) 1px, 1px var(--hud-len), var(--hud-len) 1px, 1px var(--hud-len);
+  }
+
+  .hud-frame:focus-within {
+    --hud-len: 24px;
+  }
+
+  .hud-frame:focus-within::before {
+    color: hsl(var(--primary));
+  }
+
+  /* radial highlight at --x/--y (px, set by useSpotlight), painted under the content */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), hsl(var(--primary) / 0.1), transparent 70%);
+    opacity: 0;
+  }
+
+  .spotlight:focus-within::after {
+    opacity: 1;
+  }
+
+  /* underline drawn as a 1px scan line */
+  .scan-link {
+    background-image: linear-gradient(hsl(var(--primary)), hsl(var(--primary)));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .scan-link:focus-visible {
+    background-size: 100% 1px;
+    color: hsl(var(--primary));
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hud-frame::before {
+      transition: background-size 0.3s ease, color 0.3s ease;
+    }
+
+    .hud-frame:hover {
+      --hud-len: 24px;
+    }
+
+    .hud-frame:hover::before {
+      color: hsl(var(--primary));
+    }
+
+    .spotlight::after {
+      transition: opacity 0.3s ease;
+    }
+
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+
+    .scan-link {
+      transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s ease;
+    }
+
+    .scan-link:hover {
+      background-size: 100% 1px;
+      color: hsl(var(--primary));
+    }
   }
 }
 
