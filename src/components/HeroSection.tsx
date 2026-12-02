@@ -1,136 +1,119 @@
-import { motion } from "framer-motion";
-import { Terminal, Shield, Download, Mail, ChevronDown } from "lucide-react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { ArrowRight, ChevronDown, Download, Mail, MapPin } from "lucide-react";
+import { profile, RESUME_URL } from "@/data/profile";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { canUse3D } from "@/lib/webgl";
+import { HeroFallback } from "./hero/HeroFallback";
+
+// the only importer of three / @react-three/fiber, so 3D stays in its own chunk
+const HeroScene = lazy(() => import("./hero/HeroScene"));
+
+// a failed chunk load or WebGL init leaves the fallback instead of crashing the page
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+const cta =
+  "inline-flex items-center gap-2 px-6 py-3 font-mono text-sm uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const secondaryCta = `${cta} hud-frame border border-border bg-background/70 text-foreground`;
 
 const HeroSection = () => {
+  const [show3D, setShow3D] = useState(false);
+
+  useEffect(() => {
+    if (!canUse3D()) return;
+    const mount = () => setShow3D(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(mount, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(mount, 200);
+    return () => window.clearTimeout(id);
+  }, []);
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center cyber-grid overflow-hidden">
-      {/* Animated gradient orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div 
-          className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full blur-[120px]"
-          style={{ background: 'radial-gradient(circle, hsl(199 89% 48% / 0.15), transparent)' }}
-          animate={{ 
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, -30, 0],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full blur-[100px]"
-          style={{ background: 'radial-gradient(circle, hsl(280 80% 60% / 0.12), transparent)' }}
-          animate={{ 
-            scale: [1, 1.3, 1],
-            x: [0, -40, 0],
-            y: [0, 40, 0],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        />
-      </div>
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden py-24">
+      <HeroFallback />
+      {show3D && (
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <HeroScene onContextLost={() => setShow3D(false)} />
+          </Suspense>
+        </SceneBoundary>
+      )}
+      {/* scrims keep the text readable over the scene */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/90 via-background/40 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"
+      />
 
       <div className="container relative z-10 px-4 md:px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Terminal-style intro */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-border/50 bg-secondary/30 backdrop-blur-sm"
-          >
-            <Terminal className="w-4 h-4 text-primary pulse-glow" />
-            <span className="font-mono text-sm text-muted-foreground">
-              <span className="text-primary">guest@portfolio</span>
-              <span className="text-accent">:</span>~$ ./introduce.sh
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs text-muted-foreground md:text-sm">
+            <span className="text-primary">guest@portfolio</span>:~$ ./introduce.sh
+            <span aria-hidden="true" className="ml-1 inline-block h-4 w-2 translate-y-0.5 bg-primary motion-safe:animate-pulse" />
+          </p>
+
+          <h1 className="mt-6 text-5xl font-bold tracking-tight text-foreground md:text-7xl lg:text-8xl">
+            {profile.name}
+          </h1>
+
+          <p className="mt-4 font-mono text-base text-primary md:text-xl">
+            <span aria-hidden="true" className="text-muted-foreground">
+              &gt;{" "}
             </span>
-          </motion.div>
+            {profile.role}
+          </p>
 
-          {/* Main heading */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight"
-          >
-            <span className="text-foreground">Hi, I'm </span>
-            <span className="gradient-text text-glow-intense">Raj Savaliya</span>
-          </motion.h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{profile.tagline}</p>
 
-          {/* Role */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex items-center justify-center gap-3 mb-8"
-          >
-            <Shield className="w-6 h-6 text-primary pulse-glow" />
-            <h2 className="font-mono text-lg md:text-xl text-muted-foreground">
-              Aspiring <span className="text-primary font-semibold">Penetration Tester</span> 
-              <span className="text-accent mx-2">|</span> 
-              <span className="text-accent">Cybersecurity Enthusiast</span>
-            </h2>
-          </motion.div>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Magnetic>
+              <a href="#projects" className={`${cta} bg-primary font-semibold text-primary-foreground`}>
+                View Projects
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </Magnetic>
+            {RESUME_URL && (
+              <Magnetic>
+                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={secondaryCta}>
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  Resume
+                </a>
+              </Magnetic>
+            )}
+            <Magnetic>
+              <a href="#contact" className={secondaryCta}>
+                <Mail aria-hidden="true" className="h-4 w-4" />
+                Contact
+              </a>
+            </Magnetic>
+          </div>
 
-          {/* Description */}
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed"
-          >
-            Breaking systems to make them stronger. Passionate about ethical hacking, 
-            application security, and protecting digital assets.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <a
-              href="#contact"
-              className="btn-cyber-primary px-8 py-4 rounded-xl flex items-center gap-2 text-sm"
-            >
-              <span className="flex items-center gap-2">
-                <Mail className="w-4 h-4" />
-                Contact Me
-              </span>
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-cyber-outline px-8 py-4 rounded-xl flex items-center gap-2 text-sm"
-            >
-              <Download className="w-4 h-4" />
-              Download Resume
-            </a>
-          </motion.div>
-
-          {/* Location badge */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1 }}
-            className="mt-16 font-mono text-sm text-muted-foreground"
-          >
-            <span className="text-primary">📍</span> Jamnagar, Gujarat, India
-          </motion.div>
+          <p className="mt-12 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
+            {profile.location}
+          </p>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div 
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      <a
+        href="#about"
+        className="scan-link absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground focus-visible:outline-none"
       >
-        <a href="#about" className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-          <span className="font-mono text-xs">Scroll Down</span>
-          <ChevronDown className="w-5 h-5" />
-        </a>
-      </motion.div>
+        Scroll
+        <ChevronDown aria-hidden="true" className="h-4 w-4" />
+      </a>
     </section>
   );
 };

@@ -22,3 +22,10 @@ if (!("IntersectionObserver" in window)) {
   }
   Object.defineProperty(window, "IntersectionObserver", { writable: true, configurable: true, value: IO });
 }
+
+// jsdom has no canvas ("Not implemented" error); default to no WebGL, tests override locally.
+Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+  configurable: true,
+  writable: true,
+  value: () => null,
+});
