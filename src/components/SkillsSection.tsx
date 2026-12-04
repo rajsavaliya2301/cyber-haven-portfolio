@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
 import { Shield, Code, Cloud, Network, Terminal as TerminalIcon, Lock } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
+import { HudCard } from "@/components/HudCard";
+import { reveal } from "@/components/motion/reveal";
 
 const skillCategories = [
   {
@@ -34,84 +37,36 @@ const skillCategories = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: { duration: 0.5 } 
-  }
-};
-
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-24 md:py-36 relative bg-gradient-to-b from-secondary/10 to-transparent">
+    <section id="skills" className="relative py-24 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
-        <motion.div 
-          className="max-w-6xl mx-auto"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          <motion.h2 
-            variants={cardVariants}
-            className="section-heading text-foreground mb-4"
-          >
-            Skills & Expertise
-          </motion.h2>
-          <motion.p 
-            variants={cardVariants}
-            className="text-muted-foreground mb-16 max-w-2xl"
-          >
-            A comprehensive toolkit for identifying vulnerabilities and strengthening security postures.
-          </motion.p>
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            index="02"
+            label="Skills"
+            title="Skills & Expertise"
+            subtitle="A comprehensive toolkit for identifying vulnerabilities and strengthening security postures."
+          />
 
-          <motion.div 
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-            variants={containerVariants}
-          >
-            {skillCategories.map((category, index) => (
-              <motion.div
-                key={category.title}
-                className="cyber-card p-6 rounded-2xl border border-border/50 group"
-                variants={cardVariants}
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="icon-glow-container">
-                    <category.icon className="w-5 h-5 text-primary group-hover:text-accent transition-colors duration-300" />
-                  </div>
+          <motion.div {...reveal()} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {skillCategories.map((category) => (
+              <HudCard key={category.title} className="p-6">
+                <div className="mb-5 flex items-center gap-3">
+                  <category.icon aria-hidden="true" className="h-5 w-5 text-primary" />
                   <h3 className="font-mono font-bold text-foreground">{category.title}</h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, i) => (
-                    <motion.span 
-                      key={skill} 
-                      className="skill-badge"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: i * 0.05 }}
-                      viewport={{ once: true }}
-                    >
+                <ul className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className="border border-border px-2 py-1 font-mono text-[11px] text-muted-foreground">
                       {skill}
-                    </motion.span>
+                    </li>
                   ))}
-                </div>
-              </motion.div>
+                </ul>
+              </HudCard>
             ))}
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
