@@ -9,5 +9,5 @@ export const profile = {
   location: "Jamnagar, Gujarat, India",
 };
 
-// Set to "/resume.pdf" once the file is added to public/.
-export const RESUME_URL: string | null = null;
+// Served from public/resume.pdf; set to null to hide the Resume button.
+export const RESUME_URL: string | null = "/resume.pdf";
